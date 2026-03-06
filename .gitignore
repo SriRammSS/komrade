@@ -1,15 +1,42 @@
-# Node / Next
-node_modules/
-apps/web/.next/
-apps/web/out/
-
 # Python
 __pycache__/
-*.pyc
-apps/api/.venv/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
 
-# Env files
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Environment files
 .env
 .env.local
-apps/api/.env
-apps/web/.env.local
+.env.*.local
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Test artifacts
+.pytest_cache/
+htmlcov/
+.coverage
