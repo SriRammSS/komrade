@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🪖 Komrade
+# Komrade
 
 ### Veteran Peer-Support & Mental Wellness Platform
 
@@ -100,38 +100,38 @@ Komrade is a crisis-aware peer support network built specifically for veterans. 
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│                    Browser (React 18 + TypeScript)                │
-│                                                                    │
-│   React Router v6  ·  Leaflet Map  ·  WebSocket client           │
-│   JWT stored in localStorage  ·  Typed API client (fetch)        │
+│ Browser (React 18 + TypeScript) │
+│ │
+│ React Router v6 · Leaflet Map · WebSocket client │
+│ JWT stored in localStorage · Typed API client (fetch) │
 └────────────────────┬──────────────────────────┬──────────────────┘
-                     │  HTTP /api/*              │  WS /ws
-                     ▼                           ▼
+ │ HTTP /api/* │ WS /ws
+ ▼ ▼
 ┌──────────────────────────────────────────────────────────────────┐
-│                     FastAPI (Uvicorn ASGI)                        │
-│                                                                    │
-│  Routers: auth · buddies · checkins · sos · presence             │
-│           settings · translate · stt · ws · health               │
-│                                                                    │
-│  Services: ai_service · buddy_service · sos_service              │
-│            geo_service · auth_service                             │
-│                                                                    │
-│  WS Manager (singleton) ← broadcasts SOS events to all clients   │
+│ FastAPI (Uvicorn ASGI) │
+│ │
+│ Routers: auth · buddies · checkins · sos · presence │
+│ settings · translate · stt · ws · health │
+│ │
+│ Services: ai_service · buddy_service · sos_service │
+│ geo_service · auth_service │
+│ │
+│ WS Manager (singleton) ← broadcasts SOS events to all clients │
 └────────┬───────────────────────────────────┬─────────────────────┘
-         │  SQLAlchemy (asyncpg)             │  Motor (async)
-         ▼                                   ▼
-┌─────────────────┐                ┌────────────────────┐
-│  PostgreSQL 15+ │                │  MongoDB           │
-│  8 tables       │                │  translations coll │
-│  Alembic migs   │                │  AI chat history   │
-└─────────────────┘                └────────────────────┘
-         │
-         ▼ httpx (async)
+ │ SQLAlchemy (asyncpg) │ Motor (async)
+ ▼ ▼
+┌─────────────────┐ ┌────────────────────┐
+│ PostgreSQL 15+ │ │ MongoDB │
+│ 8 tables │ │ translations coll │
+│ Alembic migs │ │ AI chat history │
+└─────────────────┘ └────────────────────┘
+ │
+ ▼ httpx (async)
 ┌────────────────────────────────────┐
-│  AI Providers                      │
-│  • Google Gemini 1.5 Flash         │
-│  • Ollama (llama3.1 — local LLM)  │
-│  • ElevenLabs Scribe (STT)         │
+│ AI Providers │
+│ • Google Gemini 1.5 Flash │
+│ • Ollama (llama3.1 — local LLM) │
+│ • ElevenLabs Scribe (STT) │
 └────────────────────────────────────┘
 ```
 
@@ -177,20 +177,20 @@ Komrade is a crisis-aware peer support network built specifically for veterans. 
 
 ```
 users ──┬── buddy_links ────────────────── users (buddy)
-        │       └── trust_level (1–5)
-        │
-        ├── buddy_presence (AVAILABLE | BUSY | OFFLINE)
-        │
-        ├── mood_checkins
-        │       └── auto-trigger SOS on low score
-        │
-        ├── sos_alerts ──── sos_recipients (NOTIFIED | ACCEPTED | DECLINED)
-        │       └── trigger_type: MANUAL | MOOD
-        │       └── status: OPEN | ESCALATED | CLOSED
-        │
-        ├── user_settings (quiet_hours, share_location, sos_radius_km)
-        │
-        └── reports (reporter_id → reported_user_id)
+ │ └── trust_level (1–5)
+ │
+ ├── buddy_presence (AVAILABLE | BUSY | OFFLINE)
+ │
+ ├── mood_checkins
+ │ └── auto-trigger SOS on low score
+ │
+ ├── sos_alerts ──── sos_recipients (NOTIFIED | ACCEPTED | DECLINED)
+ │ └── trigger_type: MANUAL | MOOD
+ │ └── status: OPEN | ESCALATED | CLOSED
+ │
+ ├── user_settings (quiet_hours, share_location, sos_radius_km)
+ │
+ └── reports (reporter_id → reported_user_id)
 ```
 
 ### MongoDB (`komrade.translations`)
@@ -241,7 +241,7 @@ git clone https://github.com/SriRammSS/komrade.git
 cd komrade/backend
 
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+source venv/bin/activate # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
@@ -282,7 +282,7 @@ uvicorn app.main:app --reload --port 8000
 ```bash
 cd frontend
 npm install
-npm run dev       # → http://localhost:5173
+npm run dev # → http://localhost:5173
 ```
 
 ---
@@ -292,32 +292,32 @@ npm run dev       # → http://localhost:5173
 ```
 komrade/
 ├── backend/
-│   ├── app/
-│   │   ├── main.py               # FastAPI app — router registration
-│   │   ├── api/                  # Thin HTTP controllers
-│   │   │   └── auth, buddies, checkins, sos, presence, settings, ws, health
-│   │   ├── routers/              # translate, stt, ai_test
-│   │   ├── services/             # Business logic
-│   │   │   └── ai_service, buddy_service, sos_service, geo_service
-│   │   ├── models/               # SQLAlchemy ORM models
-│   │   ├── schemas/              # Pydantic request/response schemas
-│   │   └── core/
-│   │       ├── config.py         # pydantic-settings
-│   │       ├── security.py       # JWT creation/verification
-│   │       ├── ws_manager.py     # WebSocket singleton
-│   │       └── sos_policies.py   # Cooldown, radius, escalation constants
-│   ├── alembic/                  # Database migrations
-│   ├── tests/                    # pytest suite (14 test modules)
-│   └── requirements.txt
+│ ├── app/
+│ │ ├── main.py # FastAPI app — router registration
+│ │ ├── api/ # Thin HTTP controllers
+│ │ │ └── auth, buddies, checkins, sos, presence, settings, ws, health
+│ │ ├── routers/ # translate, stt, ai_test
+│ │ ├── services/ # Business logic
+│ │ │ └── ai_service, buddy_service, sos_service, geo_service
+│ │ ├── models/ # SQLAlchemy ORM models
+│ │ ├── schemas/ # Pydantic request/response schemas
+│ │ └── core/
+│ │ ├── config.py # pydantic-settings
+│ │ ├── security.py # JWT creation/verification
+│ │ ├── ws_manager.py # WebSocket singleton
+│ │ └── sos_policies.py # Cooldown, radius, escalation constants
+│ ├── alembic/ # Database migrations
+│ ├── tests/ # pytest suite (14 test modules)
+│ └── requirements.txt
 │
 └── frontend/
-    └── src/
-        ├── pages/                # Dashboard, Buddies, BuddyInbox, BuddyMap,
-        │                         # SosHistory, Translation, Profile, Settings
-        ├── components/           # MoodCheckinForm, SOSAlertCard, BuddyList,
-        │                         # PresenceControl, LocationUpdate, BrandLogo
-        ├── api/                  # Typed fetch wrapper + per-domain modules
-        └── state/                # authStore (JWT localStorage) + realtime hooks
+ └── src/
+ ├── pages/ # Dashboard, Buddies, BuddyInbox, BuddyMap,
+ │ # SosHistory, Translation, Profile, Settings
+ ├── components/ # MoodCheckinForm, SOSAlertCard, BuddyList,
+ │ # PresenceControl, LocationUpdate, BrandLogo
+ ├── api/ # Typed fetch wrapper + per-domain modules
+ └── state/ # authStore (JWT localStorage) + realtime hooks
 ```
 
 ---
